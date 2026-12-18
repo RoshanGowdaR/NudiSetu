@@ -1,0 +1,115 @@
+# ==========================================
+# NudiSetu Git Ignore Policy
+# ==========================================
+
+# 1. Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.cert
+
+# 2. Python Virtual Environments & Packages
+.venv/
+venv/
+shruti_venv/
+ENV/
+env/
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+*.egg
+
+# 3. Node.js & Frontend
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-debug.log*
+frontend/dist/
+frontend/.next/
+frontend/out/
+*.tsbuildinfo
+
+# 4. Model Weights & Large Binaries
+# (Mandatory: Do not commit model checkpoints, tensors, or weights)
+models/*
+!models/.gitkeep
+*.bin
+*.safetensors
+*.gguf
+*.pt
+*.pth
+*.onnx
+*.engine
+*.tflite
+*.mar
+*.cact
+
+# 5. Audio Recordings & Voice Data
+# (Mandatory: Customer voice data must never be committed)
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+*.pcm
+*.raw
+*.aac
+recordings/
+audio_samples/
+test_audio/
+!tests/fixtures/*.gitkeep
+
+# 6. Customer Transcripts, Datasets & PII
+# (Mandatory: Zero customer PII or raw transcripts in version control)
+data/*
+!data/.gitkeep
+!data/synthetic_sample_leads.json
+transcripts/
+customer_logs/
+leads_export/
+*.csv
+*.xlsx
+
+# 7. Python Bytecode & Test Caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+
+# 8. Local Database & Container Volumes
+*.db
+*.sqlite3
+*.sqlite
+pgdata/
+docker_volumes/
+
+# 9. IDE & OS Metadata
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# 10. Antigravity Scratch & Artifacts
+artifacts/*
+!artifacts/.gitkeep
+scratch/
