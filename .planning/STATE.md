@@ -1,8 +1,8 @@
 # Project State: NudiSetu
 
-**Current Date:** 2026-12-17  
-**Active Milestone:** Milestone 6 — Voice Activity Detection (VAD) & Local STT Feasibility (Day 6)  
-**Milestone Status:** **COMPLETED (140/140 Backend Pytest Passing, 26/26 Frontend Vitest Passing, Vite Build Clean, Isolated Offline Shruti English Feasibility Verified)**
+**Current Date:** 2026-12-18  
+**Active Milestone:** Milestone 6 — Voice Activity Detection (VAD) & Local STT Feasibility + Day 6 GitHub Baseline (Day 6)  
+**Milestone Status:** **COMPLETED (140/140 Backend Pytest Passing, 33/33 Frontend Vitest Passing, Vite Build Clean, UI Scroll Behavior Fixed, Isolated Offline Shruti English Feasibility Verified, Day 6 Baseline Initialized on GitHub)**
 
 ---
 
@@ -57,4 +57,14 @@
 ## 4. Next Milestone Readiness
 
 - **Next Milestone:** Milestone 7 — Multilingual Local STT Benchmarking & Integration (Day 7).
-- **Status:** Day 6 complete and awaiting user review before proceeding.
+- **Status:** Day 6 complete and pushed as initial GitHub baseline (`fde371d`, tag `day-06-baseline`), awaiting user review before Day 7.
+
+---
+
+## 5. Git & GitHub Baseline Workflow
+
+- **Remote (`origin`):** `https://github.com/RoshanGowdaR/NudiSetu.git` (private repository; authenticated via Git Credential Manager).
+- **Initial Baseline Commit:** `fde371d361e562c7e7707378960c848be4a4c071` (`chore: establish NudiSetu baseline through Day 6`)
+- **Annotated Baseline Tag:** `day-06-baseline` (pointing to `fde371d`)
+- **Bootstrap Branches:** `main` (`origin` `HEAD` default), `developer`, and `feature/day-06-baseline` initialized at `fde371d`.
+- **Day 7+ Rule:** All new commits must be pushed exclusively to `feature/<milestone-name>` branches created from `origin/developer`, followed by manual user PRs (`feature/*` -> `developer` -> `main`). See [GIT_BRANCHING_AND_RELEASE_WORKFLOW.md](../../docs/engineering/GIT_BRANCHING_AND_RELEASE_WORKFLOW.md).
