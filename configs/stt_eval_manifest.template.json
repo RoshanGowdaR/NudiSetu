@@ -1,0 +1,54 @@
+{
+  "manifest_version": "1.0.0",
+  "purpose": "Template for non-sensitive, consented or openly licensed NudiSetu Day 7 STT evaluation utterances. Do NOT place customer data, Aadhaar/PAN, bank account numbers, or private recordings in Git.",
+  "target_per_category": 10,
+  "categories": {
+    "kn": "Kannada-only natural speech (Kannada script ground truth)",
+    "en-IN": "Indian-accented English natural speech (Latin script ground truth)",
+    "kn-en": "Kanglish (Kannada-English code-switched) natural speech (mixed Kannada + Latin English ground truth)"
+  },
+  "samples": [
+    {
+      "sample_id": "TEMPLATE_kn_001",
+      "language_category": "kn",
+      "ground_truth": "",
+      "ground_truth_native": "",
+      "audio_path": "data/eval/audio/kn/TEMPLATE_kn_001.wav",
+      "sample_rate": 16000,
+      "duration_seconds": 0.0,
+      "recording_id": "",
+      "speaker_notes": "Optional voluntary speaker/accent note; no personal identifiers.",
+      "source": "sarvamai/indic-diarbench (or consented human recording)",
+      "license": "CC-BY-4.0 (verify before evaluation)",
+      "eval_status": "template_pending"
+    },
+    {
+      "sample_id": "TEMPLATE_en_IN_001",
+      "language_category": "en-IN",
+      "ground_truth": "",
+      "ground_truth_native": "",
+      "audio_path": "data/eval/audio/en-IN/TEMPLATE_en_IN_001.wav",
+      "sample_rate": 16000,
+      "duration_seconds": 0.0,
+      "recording_id": "",
+      "speaker_notes": "Gated official source (ai4bharat/Svarah, CC-BY-4.0) or consented human Indian English recording required.",
+      "source": "PENDING_AUTHORIZED_SOURCE",
+      "license": "PENDING_VERIFICATION",
+      "eval_status": "template_pending"
+    },
+    {
+      "sample_id": "TEMPLATE_kn_en_001",
+      "language_category": "kn-en",
+      "ground_truth": "",
+      "ground_truth_native": "",
+      "audio_path": "data/eval/audio/kn-en/TEMPLATE_kn_en_001.wav",
+      "sample_rate": 16000,
+      "duration_seconds": 0.0,
+      "recording_id": "",
+      "speaker_notes": "Optional voluntary speaker/accent note; no personal identifiers.",
+      "source": "sarvamai/indic-diarbench (or consented human recording)",
+      "license": "CC-BY-4.0 (verify before evaluation)",
+      "eval_status": "template_pending"
+    }
+  ]
+}

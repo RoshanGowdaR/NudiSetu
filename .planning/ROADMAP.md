@@ -79,13 +79,14 @@
 
 ---
 
-## Milestone 7: Multilingual Local STT Benchmarking & Integration (Planned)
-- **Goal:** Benchmark and integrate local multilingual speech recognition for Kannada, English, and Kanglish.
+## Milestone 7: Multilingual Local STT Benchmarking & Integration (Day 7 — Partial / In Review)
+- **Goal:** Benchmark and prepare local multilingual speech recognition for Kannada, Indian English, and Kanglish.
 - **Phases:**
-  - Phase 7.1: Curate local consented Kannada/Kanglish/English financial benchmark clips.
-  - Phase 7.2: Benchmark Faster-Whisper INT8 / Kannada ONNX models vs Shruti Kannada on accuracy, entity retention, latency, and RAM/VRAM.
-  - Phase 7.3: Wire approved STT worker to VAD-bounded utterance segments with strict latency & memory governance.
-- **Completion Criteria:** Verified local transcription on Kannada/English/Kanglish financial utterances with measured WER and RAM/VRAM compliance.
+  - [x] Phase 7.1: Curated manifest template + 15 human-verified `CC-BY-4.0` `sarvamai/indic-diarbench` clips (`5 kn`, `10 kn-en`; `en-IN` `0/10` pending authorized `Svarah`/consented speech).
+  - [x] Phase 7.2: Implemented Unicode-aware normalization, WER/CER/RTF/script/code-switch harness (`src/nudisetu/stt/`) and benchmarked `Hima-ASR ONNX q4`, `Shruti Kannada`, and `Faster-Whisper small INT8` offline on CPU.
+  - [x] Phase 7.3: Designed modular `STTProvider` / `AsyncSTTRunner` architecture (`stt_enabled=False` by default) with 24 unit tests (`164/164` pytest, `33/33` Vitest, build clean).
+  - [ ] Phase 7.4: Complete `en-IN` (`10`) & expanded multi-recording `kn` (`10+`) benchmark, obtain legal review for Gemma-derived weights, and wire approved STT provider into `WS /ws/audio`.
+- **Completion Criteria:** Verified local transcription across Kannada, Indian English, and Kanglish human speech with measured WER, RAM/VRAM compliance, and license sign-off (pending `en-IN` samples & legal review; no completion tag yet).
 
 ---
 

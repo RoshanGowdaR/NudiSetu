@@ -1,8 +1,8 @@
 # Project State: NudiSetu
 
-**Current Date:** 2026-12-18  
-**Active Milestone:** Milestone 6 — Voice Activity Detection (VAD) & Local STT Feasibility + Day 6 GitHub Baseline (Day 6)  
-**Milestone Status:** **COMPLETED (140/140 Backend Pytest Passing, 33/33 Frontend Vitest Passing, Vite Build Clean, UI Scroll Behavior Fixed, Isolated Offline Shruti English Feasibility Verified, Day 6 Baseline Initialized on GitHub)**
+**Current Date:** 2026-12-22  
+**Active Milestone:** Milestone 7 — Multilingual Local STT Benchmarking & Experimental Architecture (Day 7)  
+**Milestone Status:** **PARTIAL BENCHMARK COMPLETE (`164/164` Backend Pytest Passing, `33/33` Frontend Vitest Passing, Vite Build Clean; `kn` 5/10 & `kn-en` 10/10 Benchmarked Across 3 Models; `en-IN` 0/10 Incomplete — No Completion Tag Created)**
 
 ---
 
@@ -54,10 +54,23 @@
 
 ---
 
-## 4. Next Milestone Readiness
+## 4. Day 7 Progress & Next Milestone Readiness
 
-- **Next Milestone:** Milestone 7 — Multilingual Local STT Benchmarking & Integration (Day 7).
-- **Status:** Day 6 complete and pushed as initial GitHub baseline (`fde371d`, tag `day-06-baseline`), awaiting user review before Day 7.
+- **Active Branch:** `feature/day-07-multilingual-stt` (created from `origin/developer` merge commit `4131058`).
+- **Day 7 Completed Deliverables:**
+  - Implemented `src/nudisetu/stt/` (`normalization.py`, `metrics.py`, `manifest.py`, `provider.py`) and disabled-by-default `Settings` flags (`stt_enabled=False`, `stt_provider="disabled"`).
+  - Created tracked manifest template `configs/stt_eval_manifest.template.json` and fetched 15 human-verified `CC-BY-4.0` `sarvamai/indic-diarbench` clips (`5 kn`, `10 kn-en`) into git-ignored `data/eval/`.
+  - Benchmarked 3 isolated CPU-only local candidates offline:
+    - **`Prahaladha/hima-asr-ONNX` (`q4`/`int8`):** `56.0%` WER (`kn`, `n=5`), `43.5%` mixed WER / `60.9%` Latin CS recall (`kn-en`, `n=10`), `0.136–0.191` RTF, `1,007.74 MB` peak RSS *(dual `apache-2.0-and-gemma` license — legal review required)*.
+    - **`udgamlabs/shruti-kannada` (`Apache-2.0`):** `60.0%` WER (`kn`), `70.6%` mixed WER / `39.1%` Latin CS recall (`kn-en`), `0.076–0.086` RTF, `93.68 MB` peak RSS.
+    - **`SYSTRAN/faster-whisper small` INT8 (`MIT`):** `100.0%` WER, `207%–293%` CER (hallucination loops), `1.693–2.491` RTF, `707.77 MB` peak RSS.
+  - Added 24 unit tests (`164/164` pytest passing, `33/33` frontend Vitest passing, Vite build clean).
+  - Created `DAY_7_STT_BENCHMARK.md`, `DAY_7_MODEL_LICENSING.md`, `DAY_7_TEST_REPORT.md`, and `STT_PROVIDER_ARCHITECTURE.md`.
+- **Open Day 7 Blockers (Why No Completion Tag Was Created):**
+  - `en-IN` has `0/10` authorized human-verified clips (`ai4bharat/Svarah` is gated; untagged mirrors excluded).
+  - `kn` has `5/10` clips, all sourced from a single `recording_id` (`kannada_nf_001`).
+  - Legal review pending for Gemma Terms of Use (Section 3.2) on `Prahaladha/hima-asr-ONNX`.
+  - Live WebSocket `transcription_result` UI integration remains deferred behind `stt_enabled=False`.
 
 ---
 

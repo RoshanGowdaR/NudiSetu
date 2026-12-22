@@ -2,12 +2,12 @@
 
 > **Self-Hosted Multilingual AI Voice-Agent Platform for Intelligent Loan Lead Qualification**
 
-[![Status](https://img.shields.io/badge/Status-Day%206%20WebRTC%20VAD%20%26%20STT%20Feasibility%20Established-brightgreen)]()
+[![Status](https://img.shields.io/badge/Status-Day%207%20STT%20Benchmarking%20(Partial%20%2F%20In%20Review)-yellow)]()
 [![License](https://img.shields.io/badge/License-Proprietary-blue)]()
 [![Hardware](https://img.shields.io/badge/Hardware-NVIDIA%20RTX%203050%20(6GB)-orange)]()
 [![Python](https://img.shields.io/badge/Python-3.14.0-blue)]()
 [![Database](https://img.shields.io/badge/Database-PostgreSQL%2016-blue)]()
-[![Tests](https://img.shields.io/badge/Tests-140%20Python%20%2B%2026%20Frontend%20passed-brightgreen)]()
+[![Tests](https://img.shields.io/badge/Tests-164%20Python%20%2B%2033%20Frontend%20passed-brightgreen)]()
 
 ---
 
@@ -77,9 +77,9 @@ docker compose up -d postgres
 
 ### Run Automated Tests
 ```powershell
-# Backend suite (99 unit + 41 real PostgreSQL & WebSocket/VAD integration tests)
+# Backend suite (123 unit + 41 real PostgreSQL & WebSocket/VAD integration tests)
 .\.venv\Scripts\python.exe -m pytest -v
-# Output: 140 passed in ~6.4s
+# Output: 164 passed, 1 warning in ~5.3s
 
 # Frontend Voice Simulator unit tests & TypeScript build
 cd frontend

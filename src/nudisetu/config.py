@@ -71,6 +71,20 @@ class Settings(BaseSettings):
         default=5, ge=0, le=25, description="Bounded pre-roll frame buffer size (5 = 100ms)"
     )
 
+    # Experimental Local STT Configuration (Disabled by default in Day 7)
+    stt_enabled: bool = Field(
+        default=False, description="Enable experimental local STT inference (disabled by default)"
+    )
+    stt_provider: str = Field(
+        default="disabled", description="Selected local STT backend identifier ('disabled' by default)"
+    )
+    stt_timeout_seconds: float = Field(
+        default=15.0, ge=0.5, le=120.0, description="Max seconds allowed per STT utterance inference"
+    )
+    stt_max_utterance_seconds: float = Field(
+        default=30.0, ge=1.0, le=60.0, description="Max audio duration accepted per STT utterance"
+    )
+
     cors_allowed_origins: list[str] = Field(
         default=[
             "http://localhost:5173",
