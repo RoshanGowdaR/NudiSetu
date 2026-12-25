@@ -1,8 +1,8 @@
 # Project State: NudiSetu
 
-**Current Date:** 2026-12-22  
+**Current Date:** 2026-12-25  
 **Active Milestone:** Milestone 7 — Multilingual Local STT Benchmarking & Experimental Architecture (Day 7)  
-**Milestone Status:** **PARTIAL BENCHMARK COMPLETE (`164/164` Backend Pytest Passing, `33/33` Frontend Vitest Passing, Vite Build Clean; `kn` 5/10 & `kn-en` 10/10 Benchmarked Across 3 Models; `en-IN` 0/10 Incomplete — No Completion Tag Created)**
+**Milestone Status:** **PARTIAL / ACQUISITION PACK INTEGRATED (`127/127` Unit Tests Passing; `146 passed / 17 skipped / 1 failed` full pytest while Docker Desktop is stopped; `33/33` Frontend Vitest Passing, Vite Build Clean; Live HF Re-Fetch & `Svarah` Blocked Offline / No HF Auth — No Completion Tag Created)**
 
 ---
 
@@ -67,8 +67,10 @@
   - Added 24 unit tests (`164/164` pytest passing, `33/33` frontend Vitest passing, Vite build clean).
   - Created `DAY_7_STT_BENCHMARK.md`, `DAY_7_MODEL_LICENSING.md`, `DAY_7_TEST_REPORT.md`, and `STT_PROVIDER_ARCHITECTURE.md`.
 - **Open Day 7 Blockers (Why No Completion Tag Was Created):**
-  - `en-IN` has `0/10` authorized human-verified clips (`ai4bharat/Svarah` is gated; untagged mirrors excluded).
-  - `kn` has `5/10` clips, all sourced from a single `recording_id` (`kannada_nf_001`).
+  - Outbound internet unreachable on `2026-12-25` (`huggingface.co`, `github.com`, `1.1.1.1` timed out), blocking live execution of `scripts/data/fetch_indic_diarbench.py`.
+  - No local Hugging Face login/token found (`en-IN` `0/10` — gated `ai4bharat/Svarah` awaits user browser acceptance & local login).
+  - Existing `data/eval/` `15` clips (`5 kn`, `10 kn-en`, `1` recording `kannada_nf_001`) pass `16 kHz` mono PCM16 checks but still require independent user listening verification for `kn-en` audible English.
+  - Docker Desktop was stopped during the `2026-12-25` baseline re-run (`nudisetu_postgres` unreachable on `127.0.0.1:5432`).
   - Legal review pending for Gemma Terms of Use (Section 3.2) on `Prahaladha/hima-asr-ONNX`.
   - Live WebSocket `transcription_result` UI integration remains deferred behind `stt_enabled=False`.
 

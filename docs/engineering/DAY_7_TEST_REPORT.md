@@ -54,3 +54,14 @@ All Day 1–6 regression tests (audio frame, WebSocket gateway, WebRTC VAD, Post
 - Model weights (`models/asr/experimental/*`) and evaluation audio/results (`data/eval/*`) are excluded via `.gitignore`.
 - Main `.venv` remains free of PyTorch, CUDA, `faster-whisper`, and `cactus-compute`.
 - Because `en-IN` has `0/10` clips and `kn` has `5/10` clips, **no completion tag (`day-07-stt-benchmark`) is created** for this partial benchmark milestone.
+
+---
+
+## 4. Acquisition Pack Verification Run (`2026-12-25`)
+
+- **New Unit Tests (`tests/unit/test_fetch_indic_diarbench.py` — 4 tests):** Verified `get_audio_url()` (`list`/`dict`/`str`/empty), `classify()` (`kn`/`kn-en`/tags), distinct `recording_id` selection, and `nudisetu.stt.manifest.load_eval_manifest()` compatibility.
+- **Unit Suite (`pytest tests/unit -v`):** **`127 passed in 3.54s`** (`123` prior + `4` new acquisition helper tests).
+- **Full Backend Baseline (`pytest -q`, Docker Desktop stopped):** `146 passed, 17 skipped, 1 failed, 1 warning in 73.11s` — `nudisetu_postgres` was unreachable (`ConnectionRefusedError: [WinError 1225]`), causing `test_no_raw_audio_persistence_in_database` to fail and `17` live DB integration tests to skip. *(Docker Desktop was left stopped.)*
+- **Frontend Suite (`npm test` & `npm run build`):** **`5` files, `33 passed, 0 failed`** (`2.23s`); Vite production build clean (`1.38s`, `35` modules).
+- **Existing Local WAV Integrity (`data/eval/manifest.json`):** `kn`: `5` clips (`13.07s`, `1` recording `kannada_nf_001`, `3` speakers); `kn-en`: `10` clips (`36.89s`, `1` recording `kannada_nf_001`, `4` speakers); `0` format errors (`16 kHz`, mono, PCM16).
+- **Live Acquisition Fetch:** Blocked by offline host (`datasets-server.huggingface.co`, `huggingface.co`, `github.com` timed out; `1.1.1.1` unreachable). No completion tag created.

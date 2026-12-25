@@ -84,3 +84,27 @@ All predictions were scored identically with `nudisetu.stt.metrics.score_sample(
    - Complete **`en-IN` (`10` human-verified clips)** via authorized `ai4bharat/Svarah` access or consented local speaker recordings.
    - Expand **`kn` (`5 -> 10+`)** and **`kn-en`** across multiple distinct `recording_id`s and far-field / loan-domain utterances.
    - Obtain legal review of **Gemma Terms of Use (Section 3.2 Prohibited Use Policy)** for `Prahaladha/hima-asr-ONNX` before any commercial deployment.
+
+---
+
+## 7. Acquisition Pack Update & Provenance Register (2026-12-25)
+
+Integrated the Day 7 Dataset Acquisition Pack script at [fetch_indic_diarbench.py](../../scripts/data/fetch_indic_diarbench.py) with line-by-line review and schema fixes:
+- Fixed `get_audio_url()` to support `row["audio"]` returned as a **`list`** (`[{"src": "...", "type": "audio/wav"}]`) in the live Hugging Face Dataset Viewer API (in addition to `dict` and `str`).
+- Preserved `raw_reference_text` alongside normalized `ground_truth` (`mixed`) and `ground_truth_native` (`native`) compatible with `nudisetu.stt.manifest.load_eval_manifest`.
+- Added crop-interval boundary verification, observed Hub `dataset_revision` lookup, and `eval_status="needs_human_audio_review"` / `human_audio_verified=False` until listened to.
+
+| Dataset / Subset | Source URL | Access Status | License | Date Checked | Observed Revision / Coverage | Audio Verified | Human Listening Verified |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **`sarvamai/indic-diarbench`** (`Kannada/test`, existing `data/eval/`) | https://huggingface.co/datasets/sarvamai/indic-diarbench | Public (ungated) | `CC-BY-4.0` | `2026-12-22` (fetched) / `2026-12-25` (checked) | Revision SHA unavailable offline on `2026-12-25`; `kn=5` (`13.07s`, `1` recording `kannada_nf_001`, `3` speakers), `kn-en=10` (`36.89s`, `1` recording `kannada_nf_001`, `4` speakers) | Yes (`16 kHz`, mono, PCM16, `0` errors) | Pending user listening confirmation |
+| **`ai4bharat/Svarah`** (`en-IN`) | https://huggingface.co/datasets/ai4bharat/Svarah | Gated (`HF_TOKEN` absent locally) | `CC-BY-4.0` | `2026-12-25` | `0/10` (awaiting user HF login & acceptance) | N/A | N/A |
+| **`Mozilla Common Voice`** (Kannada read-speech fallback) | https://common-voice.github.io/common-voice-docs/en/datasets/ | Data Collective account required | Verify downloaded release (`CC0` for language sets) | `2026-12-25` | Not downloaded | N/A | N/A |
+| **`auraCodes/indian-english-hindi-tts-60min`** | https://huggingface.co/datasets/auraCodes/indian-english-hindi-tts-60min | Public | `CC-BY-4.0` declared | `2026-12-25` | Exploratory smoke test only (`edited=false`, single NPTEL instructor; **not scored**) | N/A | No |
+| **`BharathGaddam/tts-indian-dataset`** | https://huggingface.co/datasets/BharathGaddam/tts-indian-dataset | Public | `CC-BY-4.0` declared | `2026-12-25` | Exploratory smoke test only (Sarvam Saaras v3 ASR transcripts; **not scored**) | N/A | No |
+
+### Live Re-Acquisition Blocked on `2026-12-25`
+Outbound network connectivity was unavailable (`datasets-server.huggingface.co`, `huggingface.co`, `github.com` timed out; `Test-Connection 1.1.1.1` returned `False`). Once online, run:
+```powershell
+.\.venv\Scripts\python.exe .\scripts\data\fetch_indic_diarbench.py --out .\data\eval\day7_public --kn 10 --kn-en 10
+```
+No existing model scores were changed, and no models were promoted to production.

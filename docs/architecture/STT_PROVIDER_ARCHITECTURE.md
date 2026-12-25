@@ -69,3 +69,4 @@ Per Day 7 acceptance rules:
 - **Zero Transcript Persistence:** No transcripts are written to `voice_sessions`, `session_events`, `audit_events`, or application logs.
 - **Zero Cloud Egress:** All benchmarked providers execute locally (`HF_HUB_OFFLINE=1`, `CACTUS_TELEMETRY=0`).
 - **Process Isolation:** Experimental model runtimes (`cactus-compute`, `onnxruntime`, `faster-whisper`) remain outside `.venv` in isolated benchmark environments until a single production backend is approved.
+- **Dataset Grouping & Provenance:** Acquisition scripts (`scripts/data/fetch_indic_diarbench.py`) preserve `raw_reference_text`, `recording_id`, `source_url`, `dataset_revision`, `license`, and `human_audio_verified=False` so unreviewed heuristic crops and distinct datasets (Indic DiarBench vs Svarah vs Common Voice) are never silently pooled into one score.

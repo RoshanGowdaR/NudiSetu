@@ -84,8 +84,8 @@
 - **Phases:**
   - [x] Phase 7.1: Curated manifest template + 15 human-verified `CC-BY-4.0` `sarvamai/indic-diarbench` clips (`5 kn`, `10 kn-en`; `en-IN` `0/10` pending authorized `Svarah`/consented speech).
   - [x] Phase 7.2: Implemented Unicode-aware normalization, WER/CER/RTF/script/code-switch harness (`src/nudisetu/stt/`) and benchmarked `Hima-ASR ONNX q4`, `Shruti Kannada`, and `Faster-Whisper small INT8` offline on CPU.
-  - [x] Phase 7.3: Designed modular `STTProvider` / `AsyncSTTRunner` architecture (`stt_enabled=False` by default) with 24 unit tests (`164/164` pytest, `33/33` Vitest, build clean).
-  - [ ] Phase 7.4: Complete `en-IN` (`10`) & expanded multi-recording `kn` (`10+`) benchmark, obtain legal review for Gemma-derived weights, and wire approved STT provider into `WS /ws/audio`.
+  - [x] Phase 7.3: Designed modular `STTProvider` / `AsyncSTTRunner` architecture (`stt_enabled=False` by default) with 24 unit tests + integrated reviewed `scripts/data/fetch_indic_diarbench.py` (`4` new offline unit tests; `127/127` unit tests, `33/33` Vitest, build clean).
+  - [ ] Phase 7.4: Re-run `fetch_indic_diarbench.py` once online for recording-diverse `kn` / `kn-en` (`10` each), listen/verify clips, complete authorized `Svarah` `en-IN` (`10`), obtain legal review for Gemma-derived weights, and wire approved STT provider into `WS /ws/audio`.
 - **Completion Criteria:** Verified local transcription across Kannada, Indian English, and Kanglish human speech with measured WER, RAM/VRAM compliance, and license sign-off (pending `en-IN` samples & legal review; no completion tag yet).
 
 ---
