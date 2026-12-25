@@ -96,15 +96,15 @@ Integrated the Day 7 Dataset Acquisition Pack script at [fetch_indic_diarbench.p
 
 | Dataset / Subset | Source URL | Access Status | License | Date Checked | Observed Revision / Coverage | Audio Verified | Human Listening Verified |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`sarvamai/indic-diarbench`** (`Kannada/test`, existing `data/eval/`) | https://huggingface.co/datasets/sarvamai/indic-diarbench | Public (ungated) | `CC-BY-4.0` | `2026-12-22` (fetched) / `2026-12-25` (checked) | Revision SHA unavailable offline on `2026-12-25`; `kn=5` (`13.07s`, `1` recording `kannada_nf_001`, `3` speakers), `kn-en=10` (`36.89s`, `1` recording `kannada_nf_001`, `4` speakers) | Yes (`16 kHz`, mono, PCM16, `0` errors) | Pending user listening confirmation |
+| **`sarvamai/indic-diarbench`** (`Kannada/test`, new `data/eval/day7_public/`) | https://huggingface.co/datasets/sarvamai/indic-diarbench | Public (ungated) | `CC-BY-4.0` | `2026-12-25` | Revision `92877bad8aab6e598167d91c6ee02aa8ca6ede09`; all `89/89` rows inspected (`kn=40`, `kn-en=61` eligible recordings). Downloaded **`kn=10`** (`83.69s`, `10` distinct recordings: `6` In the wild, `3` Near field, `1` Far field, `10` `(rec, speaker)` pairs) & **`kn-en=10`** (`106.02s`, `10` distinct recordings: `8` In the wild, `2` Near field, `10` `(rec, speaker)` pairs); **`17` unique recordings union** | Yes (`16 kHz`, mono, PCM16, SHA-256 verified, `0` errors) | **Pending user review (`0/20`)** — checklist at `data/eval/day7_public/listening_review_checklist.csv` |
+| **`sarvamai/indic-diarbench`** (`Kannada/test`, historical `data/eval/`) | https://huggingface.co/datasets/sarvamai/indic-diarbench | Public (ungated) | `CC-BY-4.0` | `2026-12-22` | Historical 15-clip benchmark (`kn=5`, `kn-en=10`, `1` recording `kannada_nf_001`) — **scores in Section 3 preserved unchanged** | Yes (`16 kHz`, mono, PCM16, `0` errors) | Pending user listening confirmation |
 | **`ai4bharat/Svarah`** (`en-IN`) | https://huggingface.co/datasets/ai4bharat/Svarah | Gated (`HF_TOKEN` absent locally) | `CC-BY-4.0` | `2026-12-25` | `0/10` (awaiting user HF login & acceptance) | N/A | N/A |
 | **`Mozilla Common Voice`** (Kannada read-speech fallback) | https://common-voice.github.io/common-voice-docs/en/datasets/ | Data Collective account required | Verify downloaded release (`CC0` for language sets) | `2026-12-25` | Not downloaded | N/A | N/A |
 | **`auraCodes/indian-english-hindi-tts-60min`** | https://huggingface.co/datasets/auraCodes/indian-english-hindi-tts-60min | Public | `CC-BY-4.0` declared | `2026-12-25` | Exploratory smoke test only (`edited=false`, single NPTEL instructor; **not scored**) | N/A | No |
 | **`BharathGaddam/tts-indian-dataset`** | https://huggingface.co/datasets/BharathGaddam/tts-indian-dataset | Public | `CC-BY-4.0` declared | `2026-12-25` | Exploratory smoke test only (Sarvam Saaras v3 ASR transcripts; **not scored**) | N/A | No |
 
-### Live Re-Acquisition Blocked on `2026-12-25`
-Outbound network connectivity was unavailable (`datasets-server.huggingface.co`, `huggingface.co`, `github.com` timed out; `Test-Connection 1.1.1.1` returned `False`). Once online, run:
-```powershell
-.\.venv\Scripts\python.exe .\scripts\data\fetch_indic_diarbench.py --out .\data\eval\day7_public --kn 10 --kn-en 10
-```
-No existing model scores were changed, and no models were promoted to production.
+### Live Re-Acquisition Completed (`2026-12-25`, NAT64/DNS64)
+After network recovery, `fetch_indic_diarbench.py` hit Hugging Face's `300 MB` Parquet scan limit (`HTTP 422`) on `length=100` (and `length=10` at `offset=40`). Added **adaptive batch-size halving** (`10 -> 5`), SHA-256 checksums, `retrieved_at_utc`, and `listening_review_checklist.csv`, then successfully paged all **`89/89`** Kannada test rows and downloaded `20` validated distinct-recording clips (`status="downloaded_target_counts"`).
+
+- **Historical benchmark preserved:** Previous 15-clip (`kannada_nf_001`) scores in Section 3 were **not** overwritten. Re-benchmarking the new 20 clips is intentionally deferred until human listening review (`listening_review_checklist.csv`) confirms transcript alignment and audible English speech.
+- **No model promoted to production (`stt_enabled=False`).**

@@ -91,3 +91,51 @@ def test_build_manifest_record_compatible_with_stt_manifest_loader(tmp_path: Pat
     assert len(loaded) == 1
     assert loaded[0].recording_id == "kannada_nf_001"
     assert loaded[0].language_category == "kn-en"
+
+
+def test_collect_rows_halves_batch_size_on_http_422(monkeypatch):
+    calls = []
+
+    def fake_get_api_json(endpoint, params, retries=3):
+        if endpoint == "splits":
+            return {"splits": [{"config": "Kannada", "split": "test", "num_examples": 6}]}
+        calls.append((params["offset"], params["length"]))
+        if params["length"] > 3:
+            raise RuntimeError("HTTP Error 422: Unprocessable Content")
+        start = params["offset"]
+        end = min(6, start + params["length"])
+        return {
+            "num_rows_total": 6,
+            "rows": [{"row": {"recording_id": f"r_{i}"}} for i in range(start, end)],
+        }
+
+    monkeypatch.setattr(_MOD, "get_api_json", fake_get_api_json)
+    rows, count, total = _MOD.collect_rows(initial_batch_size=6)
+    assert count == 6
+    assert total == 6
+    assert calls == [(0, 6), (0, 3), (3, 3)]
+
+
+def test_write_review_checklist_csv_defaults_unverified(tmp_path: Path):
+    rec = _MOD.build_manifest_record(
+        sample_id="idb_kn-en_01",
+        category="kn-en",
+        audio_path=Path("data/eval/day7_public/kn-en/indic_diarbench_kn-en_01.wav"),
+        raw_reference_text="ಬಟ್(but) ಸ್ಟಿಲ್(still)",
+        sample_rate=16000,
+        duration=3.0,
+        speaker_id="SPEAKER_01",
+        source_sample_id="kannada_001",
+        recording_id="kannada_nf_001",
+        dataset_type="Near field",
+        start_time=1.0,
+        end_time=4.0,
+        dataset_revision="92877bad8aab6e598167d91c6ee02aa8ca6ede09",
+        sha256="deadbeef",
+    )
+    out_csv = tmp_path / "checklist.csv"
+    _MOD.write_review_checklist_csv([rec], out_csv)
+    text = out_csv.read_text(encoding="utf-8-sig")
+    assert "audio_played" in text
+    assert "needs_human_audio_review" in text
+    assert "deadbeef" in text

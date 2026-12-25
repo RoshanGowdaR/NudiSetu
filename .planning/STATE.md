@@ -2,7 +2,7 @@
 
 **Current Date:** 2026-12-25  
 **Active Milestone:** Milestone 7 — Multilingual Local STT Benchmarking & Experimental Architecture (Day 7)  
-**Milestone Status:** **PARTIAL / ACQUISITION PACK INTEGRATED (`127/127` Unit Tests Passing; `146 passed / 17 skipped / 1 failed` full pytest while Docker Desktop is stopped; `33/33` Frontend Vitest Passing, Vite Build Clean; Live HF Re-Fetch & `Svarah` Blocked Offline / No HF Auth — No Completion Tag Created)**
+**Milestone Status:** **PARTIAL / 20 DISTINCT-RECORDING `kn` & `kn-en` CLIPS ACQUIRED (`129/129` Unit Tests Passing, `33/33` Frontend Vitest Passing, Vite Build Clean; Human Listening Review & `en-IN` Svarah Auth Pending; DB Tests Blocked With Docker Stopped — No Completion Tag Created)**
 
 ---
 
@@ -67,10 +67,10 @@
   - Added 24 unit tests (`164/164` pytest passing, `33/33` frontend Vitest passing, Vite build clean).
   - Created `DAY_7_STT_BENCHMARK.md`, `DAY_7_MODEL_LICENSING.md`, `DAY_7_TEST_REPORT.md`, and `STT_PROVIDER_ARCHITECTURE.md`.
 - **Open Day 7 Blockers (Why No Completion Tag Was Created):**
-  - Outbound internet unreachable on `2026-12-25` (`huggingface.co`, `github.com`, `1.1.1.1` timed out), blocking live execution of `scripts/data/fetch_indic_diarbench.py`.
-  - No local Hugging Face login/token found (`en-IN` `0/10` — gated `ai4bharat/Svarah` awaits user browser acceptance & local login).
-  - Existing `data/eval/` `15` clips (`5 kn`, `10 kn-en`, `1` recording `kannada_nf_001`) pass `16 kHz` mono PCM16 checks but still require independent user listening verification for `kn-en` audible English.
-  - Docker Desktop was stopped during the `2026-12-25` baseline re-run (`nudisetu_postgres` unreachable on `127.0.0.1:5432`).
+  - Newly acquired `data/eval/day7_public/` (`kn=10`, `kn-en=10`, `17` unique recordings, `revision=92877bad8aab6e598167d91c6ee02aa8ca6ede09`) awaits user listening review via `listening_review_checklist.csv` (`0/20` human-verified) before re-benchmarking.
+  - No local Hugging Face login/token found (`en-IN` `0/10` — gated `ai4bharat/Svarah` awaits user browser acceptance & local `hf auth login`).
+  - Historical 15-clip benchmark (`kannada_nf_001`) remains preserved unchanged until the new 20 clips are reviewed and benchmarked.
+  - Docker Desktop remains intentionally stopped (`nudisetu_postgres` unreachable on `127.0.0.1:5432`; DB integration tests blocked).
   - Legal review pending for Gemma Terms of Use (Section 3.2) on `Prahaladha/hima-asr-ONNX`.
   - Live WebSocket `transcription_result` UI integration remains deferred behind `stt_enabled=False`.
 

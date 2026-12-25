@@ -18,6 +18,9 @@ from __future__ import annotations
 
 import argparse
 from collections import defaultdict
+import csv
+import datetime
+import hashlib
 from io import BytesIO
 import json
 from pathlib import Path
@@ -214,7 +217,8 @@ def get_audio_url(row: dict[str, Any]) -> str:
     return ""
 
 
-def collect_rows() -> tuple[list[dict[str, Any]], int, int]:
+def collect_rows(initial_batch_size: int = 10) -> tuple[list[dict[str, Any]], int, int]:
+    """Page through Kannada/test rows with adaptive batch sizing for HF 300 MB scan limits."""
     splits = get_api_json("splits", {"dataset": DATASET})
     matches = [
         s for s in splits.get("splits", [])
@@ -226,21 +230,30 @@ def collect_rows() -> tuple[list[dict[str, Any]], int, int]:
     total_reported = int(matches[0].get("num_examples") or matches[0].get("num_rows") or 100)
     rows: list[dict[str, Any]] = []
     offset = 0
+    batch_size = max(1, min(20, initial_batch_size))
     while offset < total_reported:
-        length = min(100, total_reported - offset)
-        payload = get_api_json("rows", {
-            "dataset": DATASET,
-            "config": "Kannada",
-            "split": "test",
-            "offset": offset,
-            "length": length,
-        })
+        length = min(batch_size, total_reported - offset)
+        try:
+            payload = get_api_json("rows", {
+                "dataset": DATASET,
+                "config": "Kannada",
+                "split": "test",
+                "offset": offset,
+                "length": length,
+            }, retries=2)
+        except RuntimeError as exc:
+            if "HTTP Error 422" in str(exc) and length > 1:
+                batch_size = max(1, length // 2)
+                print(f"[warn] HTTP 422 scan limit at offset={offset}, length={length}; retrying with length={batch_size}", file=sys.stderr)
+                continue
+            raise
         batch = payload.get("rows", [])
         if not batch:
             break
         rows.extend(item.get("row", {}) for item in batch)
         total_reported = int(payload.get("num_rows_total") or total_reported)
         offset += len(batch)
+        print(f"  [rows] fetched offset={offset - len(batch)}..{offset - 1} (total={total_reported})", flush=True)
     return rows, len(rows), total_reported
 
 
@@ -287,6 +300,7 @@ def build_manifest_record(
     start_time: float,
     end_time: float,
     dataset_revision: str,
+    sha256: str = "",
 ) -> dict[str, Any]:
     """Build a record compatible with both sidecar provenance and `nudisetu.stt.manifest`."""
     return {
@@ -298,7 +312,11 @@ def build_manifest_record(
         "audio_path": str(audio_path.as_posix()),
         "sample_rate": sample_rate,
         "duration_seconds": round(duration, 3),
+        "sha256": sha256,
         "recording_id": recording_id,
+        "speaker_id": speaker_id,
+        "dataset_type": dataset_type,
+        "retrieved_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "speaker_notes": (
             f"condition={dataset_type}; source_sample={source_sample_id}; "
             f"speaker={speaker_id}; start={start_time:.3f}s; end={end_time:.3f}s"
@@ -315,6 +333,50 @@ def build_manifest_record(
             "listen to verify audio/transcript alignment and confirm audible English before final scoring."
         ),
     }
+
+
+def write_review_checklist_csv(records: list[dict[str, Any]], csv_path: Path) -> None:
+    """Create a human-listening review checklist CSV defaulting all clips to unverified."""
+    fields = [
+        "sample_id",
+        "language_category",
+        "audio_path",
+        "duration_seconds",
+        "recording_id",
+        "speaker_id",
+        "dataset_type",
+        "raw_reference_text",
+        "ground_truth",
+        "sha256",
+        "eval_status",
+        "audio_played",
+        "transcript_aligned",
+        "language_confirmed",
+        "audible_English_confirmed",
+        "review_notes",
+    ]
+    with csv_path.open("w", encoding="utf-8-sig", newline="") as fh:
+        writer = csv.DictWriter(fh, fieldnames=fields)
+        writer.writeheader()
+        for r in records:
+            writer.writerow({
+                "sample_id": r["sample_id"],
+                "language_category": r["language_category"],
+                "audio_path": r["audio_path"],
+                "duration_seconds": r["duration_seconds"],
+                "recording_id": r["recording_id"],
+                "speaker_id": r.get("speaker_id", ""),
+                "dataset_type": r.get("dataset_type", ""),
+                "raw_reference_text": r["raw_reference_text"],
+                "ground_truth": r["ground_truth"],
+                "sha256": r.get("sha256", ""),
+                "eval_status": r["eval_status"],
+                "audio_played": "false",
+                "transcript_aligned": "false",
+                "language_confirmed": "false",
+                "audible_English_confirmed": "false" if r["language_category"] == "kn-en" else "n/a",
+                "review_notes": "",
+            })
 
 
 def write_category(
@@ -344,6 +406,7 @@ def write_category(
         local_name = f"indic_diarbench_{category}_{sample_index:02d}.wav"
         local_path = category_dir / local_name
         local_path.write_bytes(clip)
+        clip_sha256 = hashlib.sha256(clip).hexdigest()
         raw_text = unicodedata.normalize("NFC", str(seg.get("transcript", "")).strip())
         record = build_manifest_record(
             sample_id=f"idb_{category}_{sample_index:02d}",
@@ -359,6 +422,7 @@ def write_category(
             start_time=seg["_start"],
             end_time=seg["_end"],
             dataset_revision=dataset_revision,
+            sha256=clip_sha256,
         )
         local_path.with_suffix(".json").write_text(
             json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8"
@@ -399,6 +463,7 @@ def main() -> int:
     (args.out / "manifest.json").write_text(
         json.dumps(manifest_payload, ensure_ascii=False, indent=2), encoding="utf-8"
     )
+    write_review_checklist_csv(all_records, args.out / "listening_review_checklist.csv")
     report = {
         "source_dataset": DATASET,
         "dataset_revision": dataset_revision,
